@@ -1,0 +1,34 @@
+<div class="card mb-4">
+  <div class="card-content">
+    <div class="media">
+      <% if customer.image.attached? %>
+        <div class="media-left">
+          <figure class="image is-128x128">
+            <%= image_tag customer.image, class: "is-rounded" %>
+          </figure>
+        </div>
+      <% end %>
+      <div class="media-content">
+        <p class="title is-4"><%= customer.full_name %></p>
+        <p class="subtitle is-6">
+          <% if customer.email_address.present? %>
+            <%= mail_to customer.email_address %>
+          <% else %>
+            <span class="has-text-grey">No email provided</span>
+          <% end %>
+        </p>
+        <div class="content">
+          <% if customer.phone_number.present? %>
+            <p><i class="fas fa-phone"></i> <%= customer.phone_number %></p>
+          <% end %>
+          <% if customer.notes.present? %>
+            <div class="box mt-2">
+              <p class="has-text-weight-semibold">Notes:</p>
+              <p><%= customer.notes %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
